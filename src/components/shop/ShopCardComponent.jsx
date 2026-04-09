@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { StarRow } from "../ProductCardComponent";
+import { data } from "framer-motion/client";
 
 const categoryTone = {
   Skincare: "bg-sky-50 text-sky-800",
@@ -18,6 +19,7 @@ const btnClass =
 
 export default function ShopCardComponent({product}) {
   const {productId, name, description, price, imageUrl} = product;
+  console.log("our data is : " , product)
   return (
     <article className="group  flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-square overflow-hidden">
@@ -38,7 +40,7 @@ export default function ShopCardComponent({product}) {
             {description}
           </p>
         </div>
-        <StarRow />
+        {/* <StarRow /> */}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
           <p className="text-xl font-semibold tabular-nums text-gray-900">
             {price}

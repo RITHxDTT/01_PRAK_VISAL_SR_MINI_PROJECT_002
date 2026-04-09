@@ -3,6 +3,10 @@ import "./globals.css";
 import Provider from "./provider";
 import { SessionProvider } from "next-auth/react";
 import FooterComponent from "../components/FooterComponent";
+import NavbarComponent from "../components/NavbarComponent";
+import { Toaster } from "react-hot-toast";
+import { getUser } from "../service/getCurrentUSer.service";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -19,20 +23,24 @@ export const metadata = {
     "Curated skincare, makeup, and fragrance — a student demo storefront.",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const user = await getUser();
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#fafafa] text-gray-900">
-       
-       <SessionProvider>
-         <Provider>
-          {children}
-          {/* <FooterComponent/> */}
-        </Provider>
-       </SessionProvider>
+
+        <SessionProvider>
+          <Provider>
+            <NavbarComponent users={user} />
+            {children}
+            <Toaster position="top-center" />
+            {/* <FooterComponent/> */}
+            <FooterComponent />
+          </Provider>
+        </SessionProvider>
       </body>
     </html>
   );

@@ -7,10 +7,11 @@ import { products } from '../../../data/mockData'
 
 const productMockData = products.slice(0,10);
 export default async function Page() {
-  // const getProduct  = await  getAllProduct()
+  const getProduct  = await  getAllProduct()
+  // console.log(getProduct)
   return (
     <div className='flex   gap-5 m-[20px]'>
-        {productMockData?.map((product)=>(
+        {getProduct?.map((product)=>(
           <ShopCardComponent key={product.productId} product={product} />
           // <ProductCardComponent key={product.productId} product={product}/>
         ))}

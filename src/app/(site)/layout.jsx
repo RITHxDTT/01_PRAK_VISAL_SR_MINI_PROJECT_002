@@ -4,9 +4,9 @@ import NavbarComponent from "../../components/NavbarComponent";
 export default function SiteLayout({ children }) {
   return (
     <>
-      <NavbarComponent />
+      {/* <NavbarComponent /> */}
       <main className="flex-1">{children}</main>
-      <FooterComponent />
+      {/* <FooterComponent /> */}
     </>
   );
 }

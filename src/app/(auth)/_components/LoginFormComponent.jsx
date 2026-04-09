@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { Button } from "@heroui/react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 
 import { loginAction } from "../../../action/auth.action";
+import { useRouter } from "next/navigation";
 
-export default  function LoginFormComponent() {
+export default function LoginFormComponent() {
   const [submitError, setSubmitError] = useState("");
 
   const {
@@ -19,21 +21,27 @@ export default  function LoginFormComponent() {
       password: "",
     },
   });
+  const router = useRouter();
 
-  const onSubmit = async (data) =>{
+  const onSubmit = async (data) => {
     setSubmitError("");
-    try{
-      const res = await  loginAction(data);
-      if(res.error){
-        setSubmitError(res.error)
-      }
+    const res = await loginAction(data);
+
+    if (res.error) {
+      setSubmitError(res.error);
+      toast.error(res.error);
+
     }
-    catch(error){
-      setSubmitError("error men ten hz ")
+    else {
+      toast.success("Login successful!");
+      setTimeout(()=>{
+        router.push("/")
+      }, 1000)
     }
+
   }
 
- 
+
   return (
     <form
       className="mt-8 space-y-5"

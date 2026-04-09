@@ -1,54 +1,76 @@
-"use client";
+"use client"
 
 import Image from "next/image";
 import Link from "next/link";
-import ButtonAddComponent from "./ButtonAddComponent";
-
-export function StarRow({ rating = 4.8 }) {
-  return (
-    <p className="flex items-center gap-0.5 text-amber-400" aria-label={`${rating} stars`}>
-      <span className="text-sm">★★★★★</span>
-      <span className="ml-1 text-xs tabular-nums text-gray-500">{rating}</span>
-    </p>
-  );
-}
+import { Plus } from "lucide-react";
+// import { useState } from "react";
+// import { addCartCount } from "../service/order.service";
 
 export default function ProductCardComponent({ product }) {
   const { productId, productName, price, imageUrl } = product;
+  const isValidImg = imageUrl && imageUrl.startsWith("http");"use client";
+  // const [isLoading, setLoading] = useState(false)
 
-  const isValidImg = imageUrl && imageUrl.startsWith('http')
+  // const handleAddCart = async ()=>{
+  //   setLoading(true);
+  //   try{
+  //     await addCartCount(productId, 1)
+  //   }
+  //   catch(error){
+  //     setLoading(false);
+  //     console.log("Error ", error)
+  //   }
+  // }
 
   return (
-    <article className=" group relative rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition hover:shadow-md">
-      <Link href={`/products/${productId}`} className="block">
-        <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-100">
+    <article className="group relative w-full max-w-[280px] rounded-3xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:shadow-md">
+   
+      <Link href={`/products/${productId}`}>
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F3F4F6]">
           {isValidImg ? (
             <Image
               src={imageUrl}
               alt={productName || "product"}
               fill
-              priority
-              className="object-cover"
+              className="object-contain p-6 mix-blend-multiply"
             />
           ) : (
-            <div  className="flex size-full items-center justify-center bg-gray-200 text-gray-400">
+            <div className="flex h-full w-full items-center justify-center text-gray-400">
               No Image
             </div>
           )}
         </div>
       </Link>
-      <div className="relative mt-4 pr-14">
-        <StarRow />
+
+  
+      <div className="mt-4 px-1 pb-2">
+
+        <div className="flex items-center gap-1 text-amber-400">
+          <span className="text-sm">★★★★</span>
+          <span className="text-gray-300 text-sm">★</span>
+          <span className="ml-1 text-xs text-gray-400 font-medium">4</span>
+        </div>
+
         <Link href={`/products/${productId}`}>
-          <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-gray-900 hover:text-lime-700">
+          <h3 className="mt-2 text-sm font-bold text-gray-900 line-clamp-1">
             {productName}
           </h3>
         </Link>
-        <p className="mt-2 text-base font-semibold tabular-nums text-gray-900">${price}</p>
+
+        {/* Price */}
+        <p className="mt-3 text-lg font-extrabold text-gray-900">
+          ${price}
+        </p>
       </div>
-      <div className="absolute bottom-4 right-4">
-        <ButtonAddComponent productId={productId} />
-      </div>
+
+
+      {/* <button onClick={handleAddCart} disabled={isLoading} */}
+       <button 
+        className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#A3E635] text-gray-900 shadow-sm transition-transform hover:scale-110 active:scale-95"
+        aria-label="Add to cart"
+      >
+        <Plus size={20} strokeWidth={3} />
+      </button>
     </article>
   );
 }

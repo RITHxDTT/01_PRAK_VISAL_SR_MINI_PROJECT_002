@@ -10,14 +10,16 @@ import { getBestSelling } from "../../service/bestSelling.service";
 const bestSellers = products.slice(0, 4);
 const heroStrip = products.slice(0, 3);
 
-export default  function Home() {
-  
+export default function Home() {
+
   return (
-    <div className="bg-[#fafafa]">
-     
+    <div className="bg-[#fafafa]  ">
+
       {/* <LandingEssentialComponent /> */}
       <LandingHeroSectionComponent miniProducts={heroStrip} />
-      <LandingBestSellerSectionComponent items={bestSellers}/>
+      <div className="flex flex-col gap-5">
+        <LandingBestSellerSectionComponent items={bestSellers} />
+      </div>
 
       <section className="mx-auto w-full max-w-7xl py-16 lg:py-20">
         <div className="grid gap-4 md:grid-cols-3">

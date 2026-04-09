@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@heroui/react";
 import { useSession } from "next-auth/react";
+import * as Popover from "@radix-ui/react-popover";
+import { signOut } from "next-auth/react";
 // import { useCart } from "@/store/cartStore";
 
 const centerLinks = [
@@ -55,8 +57,9 @@ function authLinkClass(pathname, path, filled = false) {
     : "rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition hover:text-gray-900 hover:ring-1 hover:ring-gray-200";
 }
 
-export default function NavbarComponent() {
-  const { data: session , status} = useSession()
+export default function NavbarComponent({ users }) {
+
+  const { data: session, status } = useSession()
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -104,25 +107,49 @@ export default function NavbarComponent() {
         <div className="z-10 flex items-center gap-2 sm:gap-3">
           {/* check session  */}
           <div className="hidden items-center gap-2 sm:flex">
-            {status === 'loading'? null: session? (<span className="text-sm font-medium text-gray-700">
-              Welcome
-            </span>) : (
-              <>
-                <Link href="/login" className={authLinkClass(pathname, "/login", false)}>
-                  Log in
+            {status === 'loading' ? null : session ? (<Popover.Root>
+              <Popover.Trigger asChild>
+                <button className=" text-sm font-medium text-gray-700 hover:text-lime-600 transition hover:cursor-pointer p-[7px] border-1 rounded-full  ">
+                  {users.firstName}
+                </button>
+              </Popover.Trigger>
+
+              <Popover.Content
+                align="end"
+                className="w-48 rounded-xl bg-white shadow-xl border border-gray-100 p-2"
+              >
+                <Link
+                  href="/profile"
+                  className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  View Profile
                 </Link>
-                <Link href="/register" className={authLinkClass(pathname, "/register", true)}>
-                  Register
-                </Link></>
-            )}
+
+                <button
+                  onClick={() => signOut()}
+                  className="w-full text-left rounded-lg px-3 py-2 text-sm text-red-500 hover:bg-red-50"
+                >
+                  Logout
+                </button>
+              </Popover.Content>
+            </Popover.Root>)
+              : (
+                <>
+                  <Link href="/login" className={authLinkClass(pathname, "/login", false)}>
+                    Log in
+                  </Link>
+                  <Link href="/register" className={authLinkClass(pathname, "/register", true)}>
+                    Register
+                  </Link></>
+              )}
           </div>
           <Link
             href="/cart"
             // aria-label={cartLabel}
             // title={cartLabel}
             className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${pathname === "/cart"
-                ? "border-lime-500 bg-lime-400 text-gray-900"
-                : "border-gray-200 text-gray-700 hover:border-lime-300 hover:bg-lime-50"
+              ? "border-lime-500 bg-lime-400 text-gray-900"
+              : "border-gray-200 text-gray-700 hover:border-lime-300 hover:bg-lime-50"
               }`}
           >
             <CartBagIcon className="size-5" />
