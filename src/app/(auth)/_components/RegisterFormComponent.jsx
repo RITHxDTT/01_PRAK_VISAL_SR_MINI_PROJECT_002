@@ -2,97 +2,114 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { registerAction } from "../../../service/auth.service"
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registerSchema } from "../../../lib/registerSchema"; 
+import { registerAction } from "../../../action/auth.action";
 import { Button } from "@heroui/react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
-export function RegisterComponents({ generations = [], classrooms = [] }) {
+export default function RegisterComponents() {
   const [submitError, setSubmitError] = useState("");
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
+    resolver: zodResolver(registerSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
       email: "",
       password: "",
       birthDate: "",
-      generationId: "",
-      classroomId: "",
     },
   });
 
   const onSubmit = async (data) => {
     setSubmitError("");
-
     const res = await registerAction(data);
+
     if (res?.error) {
       setSubmitError(res.error);
+      toast.error(res.error);
     } else {
-      
+      toast.success("Account created successfully!");
     }
   };
 
+  const inputStyle = "mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none ring-lime-400/20 focus:border-lime-400 focus:ring-2 transition-all";
+  const labelStyle = "block text-sm font-medium text-gray-700 ml-1";
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-lg space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-lg space-y-5" noValidate>
       {submitError && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           {submitError}
         </div>
       )}
 
-      <input
-        type="text"
-        placeholder="First Name"
-        {...register("firstName", { required: true })}
-        className="input-field"
-      />
-      <input
-        type="text"
-        placeholder="Last Name"
-        {...register("lastName", { required: true })}
-        className="input-field"
-      />
-      <input
-        type="email"
-        placeholder="Email"
-        {...register("email", { required: true })}
-        className="input-field"
-      />
-      <input
-        type="password"
-        placeholder="Password"
-        {...register("password", { required: true })}
-        className="input-field"
-      />
-      <input
-        type="date"
-        placeholder="Birth Date"
-        {...register("birthDate", { required: true })}
-        className="input-field"
-      />
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <label className={labelStyle}>First Name</label>
+          <input
+            {...register("firstName")}
+            placeholder="Bunnarith"
+            className={inputStyle}
+          />
+          {errors.firstName && <p className="mt-1 text-xs text-red-500">{errors.firstName.message}</p>}
+        </div>
+        <div>
+          <label className={labelStyle}>Last Name</label>
+          <input
+            {...register("lastName")}
+            placeholder="Yung"
+            className={inputStyle}
+          />
+          {errors.lastName && <p className="mt-1 text-xs text-red-500">{errors.lastName.message}</p>}
+        </div>
+      </div>
 
-      <select {...register("generationId", { required: true })} className="input-field">
-        <option value="">Select Generation</option>
-        {generations.map((gen) => (
-          <option key={gen.id} value={gen.id}>
-            {gen.name}
-          </option>
-        ))}
-      </select>
+      <div>
+        <label className={labelStyle}>Email Address</label>
+        <input
+          {...register("email")}
+          type="email"
+          placeholder="user@example.com"
+          className={inputStyle}
+        />
+        {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
+      </div>
 
-      <select {...register("classroomId", { required: true })} className="input-field">
-        <option value="">Select Classroom</option>
-        {classrooms.map((cls) => (
-          <option key={cls.id} value={cls.id}>
-            {cls.name}
-          </option>
-        ))}
-      </select>
+      <div>
+        <label className={labelStyle}>Password</label>
+        <input
+          {...register("password")}
+          type="password"
+          placeholder="••••••••"
+          className={inputStyle}
+        />
+        {errors.password && <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>}
+      </div>
 
-      <Button type="submit" variant="solid" className="w-full py-3 text-white bg-lime-500 rounded-full hover:bg-lime-400">
-        Register
+      <div>
+        <label className={labelStyle}>Date of Birth</label>
+        <input
+          {...register("birthDate")}
+          type="date"
+          className={inputStyle}
+        />
+        {errors.birthDate && <p className="mt-1 text-xs text-red-500">{errors.birthDate.message}</p>}
+      </div>
+
+      <Button 
+        type="submit" 
+        isLoading={isSubmitting}
+        className="w-full rounded-full bg-lime-400 py-6 text-sm font-bold text-gray-900 shadow-sm transition hover:bg-lime-300 mt-4"
+      >
+        Register Now
       </Button>
     </form>
   );

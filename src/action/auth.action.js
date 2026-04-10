@@ -4,7 +4,7 @@ import { registerService } from "../service/auth.service";
 import { signIn, signOut } from "../auth";
 // import { registerService } from "../service/auth.service";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
-import { error } from "node:console";
+// import { error } from "node:console";
 
 
 export async function loginAction(data) {
@@ -28,27 +28,22 @@ export async function loginAction(data) {
 }
 
 
-export async function registerAction(data) {
-    try {
-        const res = await registerService(data);
-        if (res?.error) {
-            return { error: res.error }
-        }
 
-        const loginAuto = await signIn("credentials", {
-            email: data.email,
-            password: data.password,
-            redirectTo: "/"
-        })
-        if (loginAuto?.error) {
-            return { error: "Register error hz" }
-        }
-    }
-    catch (error) {
-        if (isRedirectError(err)) throw err;
-        console.error("Register Action Error:", err);
-        return { error: "Something went wrong during registration" };
-    }
+export async function registerAction(data) {
+  try {
+    const res = await registerService(data);
+    
+    if (res?.error) return { error: res.error };
+    await signIn("credentials", {
+      email: data.email,
+      password: data.password,
+      redirectTo: "/",
+    });
+  } catch (err) {
+    if (isRedirectError(err)) throw err;
+    console.error("Register Action Error:", err);
+    return { error: "Something went wrong during registration" };
+  }
 }
 
 

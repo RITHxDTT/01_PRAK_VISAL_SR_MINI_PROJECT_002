@@ -57,8 +57,8 @@ function authLinkClass(pathname, path, filled = false) {
     : "rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition hover:text-gray-900 hover:ring-1 hover:ring-gray-200";
 }
 
-export default function NavbarComponent({ users }) {
-
+export default  function NavbarComponent({ users }) {
+ 
   const { data: session, status } = useSession()
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -118,13 +118,7 @@ export default function NavbarComponent({ users }) {
                 align="end"
                 className="w-48 rounded-xl bg-white shadow-xl border border-gray-100 p-2"
               >
-                <Link
-                  href="/profile"
-                  className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  View Profile
-                </Link>
-
+               
                 <button
                   onClick={() => signOut()}
                   className="w-full text-left rounded-lg px-3 py-2 text-sm text-red-500 hover:bg-red-50"

@@ -1,8 +1,10 @@
 import { viewProduct } from "../../../../service/product.service";
-import ProductDetailComponent from "../../../../components/shop/ShopCardComponent";
+// import ProductDetailComponent from "../../../../components/shop/ShopCardComponent";
 import { notFound } from "next/navigation";
+import ProductDetails from "../../../../components/ProductDetails";
 
 export default async function Page({ params }) {
+    
 
     const { id } = await params;
 
@@ -16,7 +18,7 @@ export default async function Page({ params }) {
 
     return (
         <main className="container mx-auto py-10 px-4">
-            <ProductDetailComponent product={product} />
+            <ProductDetails product={product} />
         </main>
     );
 }
