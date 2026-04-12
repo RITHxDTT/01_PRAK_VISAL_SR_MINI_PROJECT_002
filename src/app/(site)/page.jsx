@@ -10,7 +10,8 @@ import { getBestSelling } from "../../service/bestSelling.service";
 const bestSellers = products.slice(0, 4);
 const heroStrip = products.slice(0, 3);
 
-export default function Home() {
+export default async function Home() {
+  const bestSell = await getBestSelling();
 
   return (
     <div className="bg-[#fafafa]  ">
@@ -18,7 +19,8 @@ export default function Home() {
       {/* <LandingEssentialComponent /> */}
       <LandingHeroSectionComponent miniProducts={heroStrip} />
       <div className="flex flex-col gap-5">
-        <LandingBestSellerSectionComponent items={bestSellers} />
+        {/* <LandingBestSellerSectionComponent items={bestSellers} /> */}
+        <LandingBestSellerSectionComponent items={bestSell} />
       </div>
 
       <section className="mx-auto w-full max-w-7xl py-16 lg:py-20">
