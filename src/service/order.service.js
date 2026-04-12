@@ -1,19 +1,16 @@
 
-
-import { error } from "node:console";
 import headerToken from "../lib/headerToken";
-import toast from "react-hot-toast";
-// import { products } from "@/data/mockData";
 
-
-
-export async function getOrders(){
-    const header = await headerToken();
+export  async function createOrder(productId){
+    const headers = await headerToken();
    try{
      const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_BASE_URL}/api/v1/orders`,{
-        method: "GET", 
-        headers :header,
-        cache: 'no-store'
+        method: "POST", 
+        headers :headers,
+        body:JSON.stringify({
+            productId: productId,
+            orderQty : 1
+        })
     })
     if(!res.ok){
         throw new Error("Failed to fetch order hz", res.status)
@@ -26,6 +23,54 @@ export async function getOrders(){
     return [];
    }
    
+}
+
+export async function getOrder(){
+    const headers = await headerToken();
+   try{
+     const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_BASE_URL}/api/v1/orders`,{
+        method: 'GET', 
+        headers: headers,
+        cache: 'no-store'
+    })
+    if(!res.ok){
+        throw new Error("Failed to fetch order hz", res.status)
+    }
+    const result = await res.json();
+    // return result.payload.orderDetailsResponse || []
+   const allItems = result.payload.flatMap(order => 
+      (order.orderDetailsResponse || []).map(detail => ({
+        ...detail, parentOrderId: order.orderId 
+      }))
+    );
+    return allItems;
+   }
+   catch(error){
+    console.log("Error message: ", error)
+    return []
+   }
+
+}
+
+export async function deleteOrder({id}){
+     const headers = await headerToken();
+   try{
+     const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_BASE_URL}/api/v1/orders/${id}`,{
+        method: 'DELETE', 
+        headers: headers,
+        cache: 'no-store'
+    })
+    if(!res.ok){
+        throw new Error("Failed to delete order", res.status)
+    }
+    const result = await res.json();
+    // return result.payload.orderDetailsResponse || []
+    return result.payload.orderDetailsResponse;
+   }
+   catch(error){
+    console.log("Error message: ", error)
+    return []
+   }
 }
 
 

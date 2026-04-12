@@ -1,7 +1,7 @@
 import { getAllProduct } from '../../../service/product.service'
 import ShopCardComponent from '../../../components/shop/ShopCardComponent'
 import React from 'react'
-import ProductCardComponent from '../../../components/ProductCardComponent'
+// import ProductCardComponent from '../../../components/ProductCardComponent'
 import { products } from '../../../data/mockData'
 import { div } from 'framer-motion/client'
 import FilterSidebar from '../../../components/FilterSidebar'

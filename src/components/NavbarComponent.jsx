@@ -7,7 +7,7 @@ import { Button } from "@heroui/react";
 import { useSession } from "next-auth/react";
 import * as Popover from "@radix-ui/react-popover";
 import { signOut } from "next-auth/react";
-// import { useCart } from "@/store/cartStore";
+import { useCart } from "../_ZustandState/cartStore";
 
 const centerLinks = [
   { href: "/", label: "Home" },
@@ -57,11 +57,13 @@ function authLinkClass(pathname, path, filled = false) {
     : "rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition hover:text-gray-900 hover:ring-1 hover:ring-gray-200";
 }
 
-export default  function NavbarComponent({ users }) {
- 
+export default function NavbarComponent({ users }) {
+
   const { data: session, status } = useSession()
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  const totalQuantity = useCart((state) => state.totalQuantity)
 
   //   const { totalQuantity } = useCart();
 
@@ -118,7 +120,7 @@ export default  function NavbarComponent({ users }) {
                 align="end"
                 className="w-48 rounded-xl bg-white shadow-xl border border-gray-100 p-2"
               >
-               
+
                 <button
                   onClick={() => signOut()}
                   className="w-full text-left rounded-lg px-3 py-2 text-sm text-red-500 hover:bg-red-50"
@@ -155,6 +157,11 @@ export default  function NavbarComponent({ users }) {
             >
               {totalQuantity > 99 ? "99+" : totalQuantity}
             </span> */}
+            {totalQuantity > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-teal-900 px-1 text-[10px] font-semibold text-lime-300">
+                {totalQuantity > 99 ? "99+" : totalQuantity}
+              </span>
+            )}
           </Link>
 
           <Button
