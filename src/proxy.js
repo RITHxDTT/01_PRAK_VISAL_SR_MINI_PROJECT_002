@@ -21,5 +21,5 @@ export default async function proxy(req) {
 }
 
 export const config = {
-  matcher: ["/products/:path*", "/cart/:path*", "/login", "/register"],
+  matcher: ["/products/:path*", "/manage-product", "/cart/:path*", "/login", "/register"],
 };

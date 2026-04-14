@@ -1,28 +1,35 @@
 
 import headerToken from "../lib/headerToken";
 
-export  async function createOrder(productId){
-    const headers = await headerToken();
-   try{
-     const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_BASE_URL}/api/v1/orders`,{
-        method: "POST", 
-        headers :headers,
-        body:JSON.stringify({
+export async function createOrder(productId) {
+  const headers = await headerToken();
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_BASE_URL}/api/v1/orders`, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+       
+        orderDetailRequests: [
+          {
             productId: productId,
-            orderQty : 1
-        })
-    })
-    if(!res.ok){
-        throw new Error("Failed to fetch order hz", res.status)
+            orderQty: 1
+          }
+        ]
+      })
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text(); 
+      console.error("Server raw error:", errorText);
+      throw new Error("Failed to create order");
     }
-    const result = await res.json()
-    return result.payload.orderDetailsResponse || []
-   }
-   catch(error){
-    console.log("Error : ", error)
-    return [];
-   }
-   
+
+    const result = await res.json();
+    return result; 
+  } catch (error) {
+    console.error("Service Error:", error);
+    throw error;
+  }
 }
 
 export async function getOrder(){
