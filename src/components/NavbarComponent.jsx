@@ -12,7 +12,7 @@ import { useCart } from "../_ZustandState/cartStore";
 const centerLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Shop", badge: "NEW" },
-  { href: "/manage-products", label: "Manage Products" },
+  { href: "/manage-product", label: "Manage Products" },
   { href: "/orders", label: "Orders" },
 ];
 
